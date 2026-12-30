@@ -24,6 +24,24 @@ function App() {
     });
   };
 
+  const handleDiminuer = (id: number) => {
+    setLignes((courantes) =>
+      courantes
+        .map((l) =>
+          l.produit.id === id ? { ...l, quantite: l.quantite - 1 } : l
+        )
+        .filter((l) => l.quantite > 0)
+    );
+  };
+
+  const handleSupprimer = (id: number) => {
+    setLignes((courantes) => courantes.filter((l) => l.produit.id !== id));
+  };
+
+  const handleVider = () => {
+    setLignes([]);
+  };
+
   const nombreArticles = lignes.reduce((total, l) => total + l.quantite, 0);
 
   return (
@@ -34,7 +52,13 @@ function App() {
           <Catalogue produits={catalogue} onAjouter={handleAjouter} />
         </section>
         <section className="colonne-panier">
-          <Panier lignes={lignes} />
+          <Panier
+            lignes={lignes}
+            onAugmenter={handleAjouter}
+            onDiminuer={handleDiminuer}
+            onSupprimer={handleSupprimer}
+            onVider={handleVider}
+          />
         </section>
       </main>
     </>
