@@ -1,32 +1,18 @@
-# React + TypeScript + Vite
+﻿# Boutique React
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Mini-boutique e-commerce réalisée avec React et TypeScript (Vite) dans le cadre de l'Atelier 2 : catalogue, recherche, filtre par catégorie et gestion du panier.
 
-Currently, two official plugins are available:
+## Installation et lancement
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+npm install
+npm run dev
 
-## React Compiler
+## Comparaison Atelier 1 vs Atelier 2
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+- Combien de fois écriviez-vous afficherPanier() ou afficherCatalogue() dans l'Atelier 1 ? Et dans l'Atelier 2 ?
+  Dans l'Atelier 1, il fallait appeler explicitement ces fonctions de rendu à chaque événement. Dans l'Atelier 2, on ne les appelle plus : React recalcule et met à jour l'affichage automatiquement à partir de l'état (useState) et des valeurs dérivées.
+- Quels fichiers sont identiques dans les deux ateliers ? Pourquoi ?
+  Les fichiers de domaine et de logique pure (types.ts, catalogue.ts, outils.ts et panier.ts) restent réutilisables sans dépendre du DOM, car ils ne gèrent pas l'affichage.
+- Un avantage de React ressenti, et une difficulté :
+  - Avantage : la synchronisation automatique de l'interface et la modularité par composants (Entete, BarreFiltres, Catalogue, CarteProduit, Panier).
+  - Difficulté : la circulation des props entre composants et la rigueur des types TypeScript.
