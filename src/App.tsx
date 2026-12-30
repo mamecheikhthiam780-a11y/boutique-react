@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { Entete } from "./components/Entete";
+import { BarreFiltres, type FiltreCategorie } from "./components/BarreFiltres";
 import { Catalogue } from "./components/Catalogue";
 import { Panier } from "./components/Panier";
 import { catalogue } from "./catalogue";
-import type { Categorie, LignePanier } from "./types";
-
-type FiltreCategorie = "toutes" | Categorie;
+import type { LignePanier } from "./types";
 
 function App() {
   const [lignes, setLignes] = useState<LignePanier[]>([]);
@@ -61,24 +60,12 @@ function App() {
       <Entete nombreArticles={nombreArticles} />
       <main className="layout-boutique">
         <section className="colonne-catalogue">
-          <div className="filtres">
-            <input
-              type="search"
-              value={recherche}
-              onChange={(e) => setRecherche(e.target.value)}
-              placeholder="Rechercher un produit"
-            />
-            <select
-              value={categorie}
-              onChange={(e) => setCategorie(e.target.value as FiltreCategorie)}
-            >
-              <option value="toutes">Toutes les catégories</option>
-              <option value="vetements">Vêtements</option>
-              <option value="chaussures">Chaussures</option>
-              <option value="accessoires">Accessoires</option>
-              <option value="maison">Maison</option>
-            </select>
-          </div>
+          <BarreFiltres
+            recherche={recherche}
+            categorie={categorie}
+            onRechercheChange={setRecherche}
+            onCategorieChange={setCategorie}
+          />
           <Catalogue produits={produitsAffiches} onAjouter={handleAjouter} />
         </section>
         <section className="colonne-panier">
